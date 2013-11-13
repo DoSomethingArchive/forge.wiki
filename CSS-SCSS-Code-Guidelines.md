@@ -5,12 +5,21 @@ We have strict rules on where code should be added to Neue to keep things organi
  - assets: This is where the finished product lives.
     - images: images should live in here. keep site-wide image resources in the root directory, and categorize other images either as a placeholder or by a section of the website.
     - coffee: all scripts should be placed in here. this folder will be compiled into neue.js. vendor scripts (such as jQuery plugins) should be placed in vendor and will be concatenated first.
- - scss: this is where we make things pretty. If adding SCSS files, be sure to also reference them from neue.scss.
-    - globals: variables and mix-ins. no styles should be defined here.
-    - vendor: third-party code, such as Bourbon or the Meyer Reset
-    - _main: site-wide styles
-    - _patterns: reusable interface patterns
-    - _pages: override for page-specific styles. All page specific styles should be prefixed, for example: .pagename--classname.
-    - _js: styles used for javascript modules
-    - neue.scss: the "makefile" for our outputted CSS.
-    - ie.scss: any overrides for IE 9 or lower should be located here.
+ - scss: This is where we make things pretty. If adding SCSS partials, be sure to also reference them from neue.scss.
+    - globals: Variables and mix-ins. no styles should be defined here.
+    - vendor: Third-party code, such as Bourbon or the Meyer Reset
+    - _main: Site-wide styles, such as page chrome and the grid.
+    - _patterns: Reusable interface patterns
+    - _pages: Page-specific styles.
+    - neue.scss: The "Makefile" for our outputted CSS.
+    - ie.scss: Any overrides for IE 9 or lower should be located here.
+
+We also have some simple guidelines to keep our code looking tidy:
+
+ - We write our styles in [SCSS](http://sass-lang.com/) syntax.
+ - Always use re-usable elements rather than building an interface from scratch. If building an override for a specific page, prefix the class with the page title. For example, `.campaign--header`.
+ - Put spaces before `{` in property declarations. Put spaces after `:` in rule declarations.
+ - Any $variable or @mixin that is used in more than one file should be put in globals/variables.scss. Otherwise it should be placed at the top of the section where it is used.
+ - We use rems for sizing elements, unless a size should be proportional to the font-size of the element, in which case use ems. Avoid using absolute pixels for sizing.
+ - Never style `js-` prefixed classes. Use `is-` prefixed styles when CSS and JS interact.
+ - Always namespace modifier classes (such as disabled, bigger, fixed, etc) by a class. For example: `.button.disabled`.
