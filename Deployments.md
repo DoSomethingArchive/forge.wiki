@@ -4,11 +4,13 @@ When you are ready to deploy, rebase master against dev by running `git checkout
 
 # Troubleshooting
 
-**"Fatal error: Only 'master' branch is allowed, and you're on 'new-deploy' branch."**
+######"Fatal error: Only 'master' branch is allowed, and you're on 'new-deploy' branch."
 You need to be on the master branch to deploy. Make sure you merge your changes into master and run `git checkout master` before deploying.
 
-**Warning: Highest tag "2.8.3" is not lt "2.8.2". Use --force to continue.**
+
+######Warning: Highest tag "2.8.3" is not lt "2.8.2". Use --force to continue.
 Make sure you bump the version number before deploying. New deploys must be a higher version than any previous deploys. You can do this by running `grunt bump:minor` or `grunt bump:patch` to increment the package version, or alternatively by using `grunt bump --setversion=x.x.x` to set a version manually.
 
-**Warning: There are unstaged changes. Use --force to continue.**
+
+######Warning: There are unstaged changes. Use --force to continue.
 Your repo must be "clean" in order to deploy. This means that all local changes must be committed or stashed.
