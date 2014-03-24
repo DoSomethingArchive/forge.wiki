@@ -1,6 +1,8 @@
 **Note:** You must be a collaborator on the repo to deploy.
 
-Deploying a new version of Neue to the [Bower](http://bower.io) package registry is simple. Merge your feature branch into `dev` as you normally would. When a milestone has been reached, you can use `grunt deploy:patch`, `grunt deploy:minor`, or `grunt deploy:major` to deploy a new version.
+Deploying a new version of Neue to the [Bower](http://bower.io) package registry is simple. Merge your feature branch into `dev` as you normally would. When a milestone has been reached, you can use `grunt deploy:patch`, `grunt deploy:minor`, or `grunt deploy:major` to deploy a new version using [semantic versioning](http://semver.org).
+
+Our client apps (such as the main website) pull in updates to Neue using Bower when they're built, based on the version they are targeting in their `bower.json`. In most cases, they'll be set to automatically bring in "patch" updates but require a manual version bump for more significant updates. 
 
 # Troubleshooting
 
